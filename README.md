@@ -5,14 +5,14 @@ A web-based platform for uploading, verifying, reviewing, and approving digital 
 ## Tech Stack
 
 - **Frontend:** React, HTML, CSS, JavaScript
-- **Backend:** Python, FastAPI
-- **Database:** MySQL
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
 
 ## Project Structure
 
 ```text
 digital-document-verification/
-├── backend/        # FastAPI application, models, routes, services
+├── backend/        # Express.js API, models, routes, middleware, services
 ├── frontend/       # React application
 ├── .gitignore
 └── README.md
