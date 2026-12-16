@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, FileCheck2, Moon, Sun } from 'lucide-react';
-import heroCertificateImg from '../assets/hero-certificate.png';
-import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import heroCertificateImg from '../../assets/hero-certificate.png';
+import { signInWithGooglePopup } from '../../config/firebase';
+import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import './AuthPages.css';
 
 function GoogleIcon() {
@@ -18,7 +19,7 @@ function GoogleIcon() {
 }
 
 export default function SignUpPage() {
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
@@ -68,11 +69,19 @@ export default function SignUpPage() {
     }
   }
 
-  function handleGoogleClick() {
+  async function handleGoogleClick() {
     setError('');
-    setOauthNotice(
-      'Google Sign-Up requires Google OAuth credentials (GOOGLE_CLIENT_ID) to be configured in the backend.'
-    );
+    setOauthNotice('');
+    setSubmitting(true);
+    try {
+      const idToken = await signInWithGooglePopup();
+      await loginWithGoogle({ idToken, rememberMe: true });
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      setError(err.message || 'Google Sign-Up failed.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (

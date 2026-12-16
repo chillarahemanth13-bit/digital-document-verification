@@ -29,14 +29,33 @@ async function request(path, options = {}) {
 export const authApi = {
   register: (payload) => request('/auth/register', { method: 'POST', body: payload }),
   login: (payload) => request('/auth/login', { method: 'POST', body: payload }),
+  googleAuth: (payload) => request('/auth/google', { method: 'POST', body: payload }),
   logout: () => request('/auth/logout', { method: 'POST' }),
   getMe: () => request('/auth/me'),
   forgotPassword: (email) =>
     request('/auth/forgot-password', { method: 'POST', body: { email } }),
-  resetPassword: (token, password) =>
-    request(`/auth/reset-password/${encodeURIComponent(token)}`, {
+  resetPassword: ({ email, code, password }) =>
+    request('/auth/reset-password', {
       method: 'POST',
-      body: { password },
+      body: { email, code, password },
     }),
   health: () => request('/health'),
+};
+
+export const dashboardApi = {
+  getUser: () => request('/dashboard/user'),
+  getReviewer: () => request('/dashboard/reviewer'),
+  getApprover: () => request('/dashboard/approver'),
+  getAdmin: () => request('/dashboard/admin'),
+  listUsers: () => request('/dashboard/admin/users'),
+  updateUserRole: (id, role) =>
+    request(`/dashboard/admin/users/${encodeURIComponent(id)}/role`, {
+      method: 'PATCH',
+      body: { role },
+    }),
+  updateUserStatus: (id, isActive) =>
+    request(`/dashboard/admin/users/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: { isActive },
+    }),
 };

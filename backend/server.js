@@ -7,7 +7,11 @@ const cookieParser = require('cookie-parser');
 const mongoose = require('mongoose');
 
 const connectDB = require('./config/db');
-const authRoutes = require('./routes/authRoutes');
+const authRoutes = require('./modules/auth/authRoutes');
+const userRoutes = require('./modules/user/userRoutes');
+const reviewerRoutes = require('./modules/reviewer/reviewerRoutes');
+const approverRoutes = require('./modules/approver/approverRoutes');
+const adminRoutes = require('./modules/admin/adminRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
@@ -34,6 +38,10 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/dashboard/user', userRoutes);
+app.use('/api/dashboard/reviewer', reviewerRoutes);
+app.use('/api/dashboard/approver', approverRoutes);
+app.use('/api/dashboard/admin', adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, FileCheck2, FileText, Moon, Sun } from 'lucide-react';
-import heroCertificateImg from '../assets/hero-certificate.png';
-import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import heroCertificateImg from '../../assets/hero-certificate.png';
+import { signInWithGooglePopup } from '../../config/firebase';
+import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import './AuthPages.css';
 
 function GoogleIcon() {
@@ -18,7 +19,7 @@ function GoogleIcon() {
 }
 
 export default function SignInPage() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
@@ -44,7 +45,7 @@ export default function SignInPage() {
 
     setSubmitting(true);
     try {
-      await login({ email: email.trim(), password });
+      await login({ email: email.trim(), password, rememberMe: rememberDevice });
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || 'Unable to sign in.');
@@ -53,11 +54,19 @@ export default function SignInPage() {
     }
   }
 
-  function handleGoogleClick() {
+  async function handleGoogleClick() {
     setError('');
-    setOauthNotice(
-      'Google Sign-In requires Google OAuth credentials (GOOGLE_CLIENT_ID) to be configured in the backend.'
-    );
+    setOauthNotice('');
+    setSubmitting(true);
+    try {
+      const idToken = await signInWithGooglePopup();
+      await loginWithGoogle({ idToken, rememberMe: rememberDevice });
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(err.message || 'Google Sign-In failed.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (

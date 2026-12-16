@@ -1,6 +1,13 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+export const ROLE_DASHBOARD_PATH = {
+  user: '/dashboard/user',
+  reviewer: '/dashboard/reviewer',
+  approver: '/dashboard/approver',
+  admin: '/dashboard/admin',
+};
+
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
   const location = useLocation();
@@ -18,13 +25,8 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return (
-      <div className="container" style={{ paddingBlock: '3rem' }}>
-        <div className="alert alert-error">
-          You do not have permission to access this page.
-        </div>
-      </div>
-    );
+    const homePath = ROLE_DASHBOARD_PATH[user.role] || '/dashboard/user';
+    return <Navigate to={homePath} replace />;
   }
 
   return children;

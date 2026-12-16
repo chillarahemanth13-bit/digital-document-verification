@@ -33,6 +33,12 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  async function loginWithGoogle(payload) {
+    const data = await authApi.googleAuth(payload);
+    setUser(data.user);
+    return data.user;
+  }
+
   async function register(payload) {
     const data = await authApi.register(payload);
     setUser(data.user);
@@ -48,7 +54,9 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, setUser }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, loginWithGoogle, register, logout, setUser }}
+    >
       {children}
     </AuthContext.Provider>
   );
