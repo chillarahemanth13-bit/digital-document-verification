@@ -1,0 +1,118 @@
+.subs-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.subs-controls {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.subs-search-wrap {
+  position: relative;
+}
+
+.subs-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.subs-search-wrap .form-input {
+  padding-left: 2.3rem;
+}
+
+.subs-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.subs-table-wrap {
+  overflow-x: auto;
+}
+
+.subs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.subs-table th {
+  text-align: left;
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.subs-table td {
+  padding: 0.85rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.subs-row {
+  transition: background-color 0.14s ease;
+}
+
+.subs-row:hover {
+  background-color: var(--bg);
+}
+
+.subs-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.subs-status-submitted {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.subs-status-review {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.subs-status-correction {
+  background-color: var(--warning-soft);
+  color: var(--warning);
+}
+
+.subs-status-approved {
+  background-color: var(--success-soft);
+  color: var(--success);
+}
+
+.subs-status-rejected {
+  background-color: var(--error-soft);
+  color: var(--error);
+}
+
+.subs-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .subs-controls {
+    grid-template-columns: 1fr;
+  }
+}

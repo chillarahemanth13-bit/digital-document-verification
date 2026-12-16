@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Eye, EyeOff, FileCheck2, FileText, Moon, Sun } from 'lucide-react';
+import { LuArrowLeft, LuCircleCheck, LuEye, LuEyeOff, LuFileCheck2, LuFileText, LuMoon, LuSun } from 'react-icons/lu';
 import heroCertificateImg from '../../assets/hero-certificate.png';
 import { signInWithGooglePopup } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
@@ -83,12 +83,12 @@ export default function SignInPage() {
         <div className="auth-visual-top">
           <Link to="/" className="auth-brand-light">
             <span className="brand-mark" aria-hidden="true">
-              <FileCheck2 size={18} />
+              <LuFileCheck2 size={18} />
             </span>
             <span>DocVerify</span>
           </Link>
           <Link to="/" className="auth-back-link">
-            <ArrowLeft size={14} />
+            <LuArrowLeft size={14} />
             <span>Back to home</span>
           </Link>
         </div>
@@ -101,7 +101,7 @@ export default function SignInPage() {
 
           <div className="auth-card-file">
             <span className="auth-card-file-icon" aria-hidden="true">
-              <FileText size={15} />
+              <LuFileText size={15} />
             </span>
             <span>Academic_Transcript_2025.pdf</span>
           </div>
@@ -111,7 +111,7 @@ export default function SignInPage() {
           </div>
 
           <div className="auth-card-status">
-            <CheckCircle2 size={14} />
+            <LuCircleCheck size={14} />
             <span>SHA-256 Integrity Verified • Role-Based Access</span>
           </div>
 
@@ -126,7 +126,7 @@ export default function SignInPage() {
         <div className="auth-panel-top">
           <Link to="/" className="auth-panel-mobile-brand">
             <span className="brand-mark" aria-hidden="true">
-              <FileCheck2 size={16} />
+              <LuFileCheck2 size={16} />
             </span>
             <span>DocVerify</span>
           </Link>
@@ -136,7 +136,7 @@ export default function SignInPage() {
             onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <LuMoon size={16} /> : <LuSun size={16} />}
           </button>
         </div>
 
@@ -202,7 +202,7 @@ export default function SignInPage() {
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <LuEyeOff size={16} /> : <LuEye size={16} />}
                 </button>
               </div>
             </div>

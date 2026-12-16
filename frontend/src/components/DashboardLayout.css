@@ -73,12 +73,22 @@
   text-align: left;
   cursor: pointer;
   text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.14s ease;
 }
 
 .dash-nav-item:hover {
   background-color: var(--surface-subtle);
   color: var(--text-primary);
+  transform: translateX(2px);
   text-decoration: none;
+}
+
+.dash-nav-item:active {
+  transform: scale(0.98);
 }
 
 .dash-nav-item.active {
@@ -158,8 +168,8 @@
 }
 
 .dash-content {
-  padding: 2rem 1.75rem;
-  max-width: 1200px;
+  padding: 2rem 2rem;
+  max-width: 1400px;
   width: 100%;
 }
 
@@ -222,6 +232,13 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 0.85rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.dash-module-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .dash-module-head {

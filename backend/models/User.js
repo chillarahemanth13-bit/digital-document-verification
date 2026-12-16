@@ -49,6 +49,18 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    address: {
+      type: String,
+      trim: true,
+      maxlength: [250, 'Address cannot exceed 250 characters'],
+      default: '',
+    },
+    organization: {
+      type: String,
+      trim: true,
+      maxlength: [120, 'Organization cannot exceed 120 characters'],
+      default: '',
+    },
     avatarUrl: {
       type: String,
       default: '',

@@ -59,3 +59,77 @@ export const dashboardApi = {
       body: { isActive },
     }),
 };
+
+export const profileApi = {
+  getProfile: () => request('/profile'),
+  updateProfile: (payload) => request('/profile', { method: 'PUT', body: payload }),
+  uploadAvatar: async (file) => {
+    const formData = new FormData();
+    formData.append('avatar', file);
+
+    const response = await fetch(`${API_BASE}/profile/avatar`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.message || `Upload failed with status ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  },
+  changePassword: (payload) =>
+    request('/profile/password', { method: 'PUT', body: payload }),
+};
+
+export const documentsApi = {
+  upload: async ({ file, title, category, description }) => {
+    const formData = new FormData();
+    formData.append('document', file);
+    if (title) formData.append('title', title);
+    if (category) formData.append('category', category);
+    if (description) formData.append('description', description);
+
+    const response = await fetch(`${API_BASE}/documents/upload`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.message || `Upload failed with status ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  },
+  getMyDocuments: (filters) => {
+    const params = new URLSearchParams();
+    if (typeof filters === 'string') {
+      if (filters && filters !== 'All') params.set('category', filters);
+    } else if (filters) {
+      if (filters.category && filters.category !== 'All') params.set('category', filters.category);
+      if (filters.status && filters.status !== 'All') params.set('status', filters.status);
+      if (filters.q && filters.q.trim()) params.set('q', filters.q.trim());
+    }
+    const qs = params.toString();
+    return request(`/documents/my${qs ? `?${qs}` : ''}`);
+  },
+  getById: (id) => request(`/documents/${encodeURIComponent(id)}`),
+  deleteDocument: (id) =>
+    request(`/documents/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+};
+
+export const categoriesApi = {
+  list: () => request('/categories'),
+  listAll: () => request('/categories/all'),
+  create: (payload) => request('/categories', { method: 'POST', body: payload }),
+  update: (id, payload) =>
+    request(`/categories/${encodeURIComponent(id)}`, { method: 'PATCH', body: payload }),
+  remove: (id) =>
+    request(`/categories/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+};

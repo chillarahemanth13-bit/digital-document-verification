@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FileCheck2, LogOut, Menu, Moon, Sun, X } from 'lucide-react';
+import { LuFileCheck2, LuLogOut, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import './DashboardLayout.css';
@@ -23,7 +23,7 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
           <div className="dash-brand-row">
             <Link to="/" className="dash-brand">
               <span className="brand-mark" aria-hidden="true">
-                <FileCheck2 size={17} />
+                <LuFileCheck2 size={17} />
               </span>
               <span>DocVerify</span>
             </Link>
@@ -33,7 +33,7 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
             >
-              <X size={16} />
+              <LuX size={16} />
             </button>
           </div>
 
@@ -62,12 +62,21 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
         </div>
 
         <div className="dash-sidebar-foot">
-          <div className="dash-user-card">
-            <div className="dash-user-name">{user?.name}</div>
-            <div className="dash-user-email">{user?.email}</div>
+          <div className="dash-user-card" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            {user?.avatarUrl && (
+              <img
+                src={user.avatarUrl}
+                alt=""
+                style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+              />
+            )}
+            <div style={{ minWidth: 0 }}>
+              <div className="dash-user-name">{user?.name}</div>
+              <div className="dash-user-email">{user?.email}</div>
+            </div>
           </div>
           <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-            <LogOut size={15} />
+            <LuLogOut size={15} />
             <span>Logout</span>
           </button>
         </div>
@@ -82,7 +91,7 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
             >
-              <Menu size={16} />
+              <LuMenu size={16} />
             </button>
             <span className="dash-role-pill">Role: {user?.role}</span>
           </div>
@@ -94,10 +103,10 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
               onClick={toggleTheme}
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+              {theme === 'light' ? <LuMoon size={16} /> : <LuSun size={16} />}
             </button>
             <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-              <LogOut size={15} />
+              <LuLogOut size={15} />
               <span>Logout</span>
             </button>
           </div>

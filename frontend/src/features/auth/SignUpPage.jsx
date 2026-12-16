@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeOff, FileCheck2, Moon, Sun } from 'lucide-react';
+import { LuArrowLeft, LuEye, LuEyeOff, LuFileCheck2, LuMoon, LuSun } from 'react-icons/lu';
 import heroCertificateImg from '../../assets/hero-certificate.png';
 import { signInWithGooglePopup } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
@@ -98,12 +98,12 @@ export default function SignUpPage() {
         <div className="auth-visual-top">
           <Link to="/" className="auth-brand-light">
             <span className="brand-mark" aria-hidden="true">
-              <FileCheck2 size={18} />
+              <LuFileCheck2 size={18} />
             </span>
             <span>DocVerify</span>
           </Link>
           <Link to="/" className="auth-back-link">
-            <ArrowLeft size={14} />
+            <LuArrowLeft size={14} />
             <span>Back to home</span>
           </Link>
         </div>
@@ -124,7 +124,7 @@ export default function SignUpPage() {
         <div className="auth-panel-top">
           <Link to="/" className="auth-panel-mobile-brand">
             <span className="brand-mark" aria-hidden="true">
-              <FileCheck2 size={16} />
+              <LuFileCheck2 size={16} />
             </span>
             <span>DocVerify</span>
           </Link>
@@ -134,7 +134,7 @@ export default function SignUpPage() {
             onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
           >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <LuMoon size={16} /> : <LuSun size={16} />}
           </button>
         </div>
 
@@ -226,7 +226,7 @@ export default function SignUpPage() {
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <LuEyeOff size={16} /> : <LuEye size={16} />}
                 </button>
               </div>
             </div>

@@ -16,8 +16,11 @@ function formatUser(user) {
     name: user.name,
     email: user.email,
     role: user.role,
-    phone: user.phone,
-    avatarUrl: user.avatarUrl,
+    phone: user.phone || '',
+    address: user.address || '',
+    organization: user.organization || '',
+    avatarUrl: user.avatarUrl || '',
+    authProvider: user.authProvider || 'local',
     isActive: user.isActive,
     createdAt: user.createdAt,
   };

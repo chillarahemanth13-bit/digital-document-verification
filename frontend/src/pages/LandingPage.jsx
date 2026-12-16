@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
-  CheckCircle2,
-  FileCheck2,
-  FileSearch,
-  FileText,
-  Moon,
-  QrCode,
-  ShieldCheck,
-  Sun,
-  UserCheck,
-  Upload,
-} from 'lucide-react';
+  LuArrowRight,
+  LuCircleCheck,
+  LuFileCheck2,
+  LuFileSearch,
+  LuFileText,
+  LuMoon,
+  LuQrCode,
+  LuShieldCheck,
+  LuSun,
+  LuUpload,
+  LuUserCheck,
+} from 'react-icons/lu';
 import heroCertificateImg from '../assets/hero-certificate.png';
 import pipelineReviewerImg from '../assets/pipeline-reviewer.png';
 import { useTheme } from '../context/ThemeContext';
@@ -44,7 +44,7 @@ const PIPELINE_STEPS = [
 const ROLE_WORKSPACES = [
   {
     title: 'Applicant (User)',
-    icon: Upload,
+    icon: LuUpload,
     badge: 'Revision Requested • 1 File',
     badgeClass: 'role-badge-warning',
     desc: 'Upload PDF, JPG, or PNG documents, review OCR-extracted metadata before submission, track stage-by-stage progress, and re-upload corrected scans when flagged.',
@@ -53,7 +53,7 @@ const ROLE_WORKSPACES = [
   },
   {
     title: 'Reviewer',
-    icon: FileSearch,
+    icon: LuFileSearch,
     badge: '14 Pending Inspection',
     badgeClass: 'role-badge-primary',
     desc: 'Compare original document scans side-by-side against OCR-extracted fields, verify duplicate hash alerts, leave inline annotations, and escalate verified packets.',
@@ -62,7 +62,7 @@ const ROLE_WORKSPACES = [
   },
   {
     title: 'Approver',
-    icon: UserCheck,
+    icon: LuUserCheck,
     badge: '6 Ready for Sign-Off',
     badgeClass: 'role-badge-success',
     desc: 'Execute final or multi-tier institutional sign-off, bind cryptographic digital signatures to approved records, and authorize public QR verification pages.',
@@ -71,7 +71,7 @@ const ROLE_WORKSPACES = [
   },
   {
     title: 'Administrator',
-    icon: ShieldCheck,
+    icon: LuShieldCheck,
     badge: 'Audit Log Active',
     badgeClass: 'role-badge-success',
     desc: 'Configure document type schemas, manage approval chains and role assignments, enforce retention policies, and export immutable compliance audit trails.',
@@ -127,7 +127,7 @@ export default function LandingPage() {
         <div className="container landing-nav-inner">
           <Link to="/" className="brand-link">
             <span className="brand-mark" aria-hidden="true">
-              <FileCheck2 size={18} />
+              <LuFileCheck2 size={18} />
             </span>
             <span>DocVerify</span>
           </Link>
@@ -147,7 +147,7 @@ export default function LandingPage() {
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
               title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+              {theme === 'light' ? <LuMoon size={16} /> : <LuSun size={16} />}
             </button>
             <Link to="/login" className="btn btn-ghost">
               Sign in
@@ -176,12 +176,12 @@ export default function LandingPage() {
               </p>
               <div className="hero-actions">
                 <Link to="/register" className="btn btn-primary">
-                  <FileText size={16} />
+                  <LuFileText size={16} />
                   <span>Submit a Document</span>
-                  <ArrowRight size={15} />
+                  <LuArrowRight size={15} />
                 </Link>
                 <a href="#verify-qr" className="btn btn-secondary">
-                  <QrCode size={16} />
+                  <LuQrCode size={16} />
                   <span>Verify by Document ID</span>
                 </a>
               </div>
@@ -206,7 +206,7 @@ export default function LandingPage() {
                 <div className="status-card-top">
                   <div className="status-file-row">
                     <span className="file-icon-box" aria-hidden="true">
-                      <FileText size={17} />
+                      <LuFileText size={17} />
                     </span>
                     <div>
                       <div className="status-filename">Degree_Certificate_2025.pdf</div>
@@ -214,7 +214,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <span className="badge-approved">
-                    <CheckCircle2 size={13} />
+                    <LuCircleCheck size={13} />
                     <span>Approved • Digitally Signed</span>
                   </span>
                 </div>
@@ -240,7 +240,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="qr-mini-box" aria-label="Verification QR preview">
-                    <QrCode size={46} strokeWidth={1.6} />
+                    <LuQrCode size={46} strokeWidth={1.6} />
                   </div>
                 </div>
               </div>
@@ -354,7 +354,7 @@ export default function LandingPage() {
             <div className="verify-box">
               <div className="verify-left">
                 <div className="verify-qr-icon" aria-hidden="true">
-                  <QrCode size={46} strokeWidth={1.6} />
+                  <LuQrCode size={46} strokeWidth={1.6} />
                 </div>
                 <div>
                   <p className="eyebrow-mono">PUBLIC VERIFICATION REGISTRY</p>
@@ -404,7 +404,7 @@ export default function LandingPage() {
             <div>
               <Link to="/" className="brand-link">
                 <span className="brand-mark" aria-hidden="true">
-                  <FileCheck2 size={18} />
+                  <LuFileCheck2 size={18} />
                 </span>
                 <span>DocVerify</span>
               </Link>

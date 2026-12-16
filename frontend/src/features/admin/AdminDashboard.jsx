@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, FolderKanban, GitBranch, LayoutDashboard, ScrollText, Users } from 'lucide-react';
+import { LuChartBar, LuFolderKanban, LuGitBranch, LuLayoutDashboard, LuScrollText, LuUser, LuUsers } from 'react-icons/lu';
 import DashboardLayout from '../../components/DashboardLayout';
+import ProfilePanel from '../profile/ProfilePanel';
+import CategoryManagerPanel from './CategoryManagerPanel';
 import { dashboardApi } from '../../services/api';
 
 const NAV_ITEMS = [
-  { key: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { key: 'users', label: 'Users & Roles', icon: Users },
-  { key: 'categories', label: 'Document Categories', icon: FolderKanban },
-  { key: 'workflows', label: 'Approval Workflows', icon: GitBranch },
-  { key: 'audit', label: 'Audit Logs', icon: ScrollText },
-  { key: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
+  { key: 'overview', label: 'Overview', icon: LuLayoutDashboard },
+  { key: 'users', label: 'Users & Roles', icon: LuUsers },
+  { key: 'categories', label: 'Document Categories', icon: LuFolderKanban },
+  { key: 'workflows', label: 'Approval Workflows', icon: LuGitBranch },
+  { key: 'audit', label: 'Audit Logs', icon: LuScrollText },
+  { key: 'reports', label: 'Reports & Analytics', icon: LuChartBar },
+  { key: 'profile', label: 'Profile', icon: LuUser },
 ];
 
 export default function AdminDashboard() {
@@ -40,17 +43,23 @@ export default function AdminDashboard() {
 
       {error && <div className="alert alert-error" style={{ marginBottom: '1rem' }}>{error}</div>}
 
-      <section className="dash-module-card">
-        <div className="dash-module-head">
-          <h2 className="dash-module-title">{currentTab?.label}</h2>
-          <span className="dash-module-tag">Admin</span>
-        </div>
-        <p className="dash-module-desc">
-          {activeKey === 'overview'
-            ? 'Administrator workspace overview.'
-            : `${currentTab?.label} will be implemented in the upcoming module.`}
-        </p>
-      </section>
+      {activeKey === 'profile' ? (
+        <ProfilePanel />
+      ) : activeKey === 'categories' ? (
+        <CategoryManagerPanel />
+      ) : (
+        <section className="dash-module-card">
+          <div className="dash-module-head">
+            <h2 className="dash-module-title">{currentTab?.label}</h2>
+            <span className="dash-module-tag">Admin</span>
+          </div>
+          <p className="dash-module-desc">
+            {activeKey === 'overview'
+              ? 'Administrator workspace overview.'
+              : `${currentTab?.label} will be implemented in the upcoming module.`}
+          </p>
+        </section>
+      )}
     </DashboardLayout>
   );
 }

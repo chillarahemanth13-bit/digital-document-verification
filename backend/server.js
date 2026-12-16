@@ -8,6 +8,9 @@ const mongoose = require('mongoose');
 
 const connectDB = require('./config/db');
 const authRoutes = require('./modules/auth/authRoutes');
+const profileRoutes = require('./modules/profile/profileRoutes');
+const documentRoutes = require('./modules/documents/documentRoutes');
+const categoryRoutes = require('./modules/categories/categoryRoutes');
 const userRoutes = require('./modules/user/userRoutes');
 const reviewerRoutes = require('./modules/reviewer/reviewerRoutes');
 const approverRoutes = require('./modules/approver/approverRoutes');
@@ -18,7 +21,11 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin: process.env.CLIENT_URL || 'http://localhost:5173',
@@ -27,6 +34,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
+app.use('/uploads', express.static(path.resolve(__dirname, 'uploads')));
 
 app.get('/api/health', (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
@@ -38,6 +46,9 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/documents', documentRoutes);
+app.use('/api/categories', categoryRoutes);
 app.use('/api/dashboard/user', userRoutes);
 app.use('/api/dashboard/reviewer', reviewerRoutes);
 app.use('/api/dashboard/approver', approverRoutes);
