@@ -15,6 +15,8 @@ const userRoutes = require('./modules/user/userRoutes');
 const reviewerRoutes = require('./modules/reviewer/reviewerRoutes');
 const approverRoutes = require('./modules/approver/approverRoutes');
 const adminRoutes = require('./modules/admin/adminRoutes');
+const verifyRoutes = require('./modules/verify/verifyRoutes');
+const notificationRoutes = require('./modules/notifications/notificationRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
@@ -53,6 +55,8 @@ app.use('/api/dashboard/user', userRoutes);
 app.use('/api/dashboard/reviewer', reviewerRoutes);
 app.use('/api/dashboard/approver', approverRoutes);
 app.use('/api/dashboard/admin', adminRoutes);
+app.use('/api/verify', verifyRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

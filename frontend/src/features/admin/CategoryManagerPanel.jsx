@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LuFolderPlus, LuTrash2 } from 'react-icons/lu';
+import SuccessToast from '../../components/SuccessToast';
 import { categoriesApi } from '../../services/api';
 
 export default function CategoryManagerPanel() {
@@ -75,14 +76,16 @@ export default function CategoryManagerPanel() {
           Create new categories so applicants can organize submissions accurately.
         </p>
 
-        {notice && (
-          <div
-            className={`alert ${notice.type === 'error' ? 'alert-error' : 'alert-success'}`}
-            style={{ marginBottom: '1rem' }}
-          >
+        {notice?.type === 'error' && (
+          <div className="alert alert-error" style={{ marginBottom: '1rem' }}>
             {notice.text}
           </div>
         )}
+
+        <SuccessToast
+          message={notice?.type === 'success' ? notice.text : ''}
+          onClose={() => setNotice(null)}
+        />
 
         <form
           onSubmit={handleCreate}

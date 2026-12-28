@@ -11,6 +11,7 @@ import {
   LuUpload,
   LuX,
 } from 'react-icons/lu';
+import SuccessToast from '../../components/SuccessToast';
 import { categoriesApi, documentsApi } from '../../services/api';
 import './DocumentUploadPanel.css';
 
@@ -22,6 +23,7 @@ const FALLBACK_CATEGORIES = [
   { name: 'Educational Certificates', slug: 'educational-certificates' },
   { name: 'Employment Records', slug: 'employment-records' },
   { name: 'Application Forms', slug: 'application-forms' },
+  { name: 'Other', slug: 'other' },
 ];
 
 const CATEGORY_ICONS = {
@@ -189,14 +191,16 @@ export default function DocumentUploadPanel() {
           <span className="doc-format-chip">MAX 10 MB</span>
         </div>
 
-        {notice && (
-          <div
-            className={`alert ${notice.type === 'error' ? 'alert-error' : 'alert-success'}`}
-            style={{ marginBottom: '1rem' }}
-          >
+        {notice && notice.type === 'error' && (
+          <div className="alert alert-error" style={{ marginBottom: '1rem' }}>
             {notice.text}
           </div>
         )}
+
+        <SuccessToast
+          message={notice?.type === 'success' ? notice.text : ''}
+          onClose={() => setNotice(null)}
+        />
 
         <form onSubmit={handleUpload}>
           {!file ? (

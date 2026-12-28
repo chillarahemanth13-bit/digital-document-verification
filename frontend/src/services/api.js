@@ -120,6 +120,31 @@ export const documentsApi = {
     return request(`/documents/my${qs ? `?${qs}` : ''}`);
   },
   getById: (id) => request(`/documents/${encodeURIComponent(id)}`),
+  getHistory: () => request('/documents/history'),
+  reupload: async (id, { file, note }) => {
+    const formData = new FormData();
+    formData.append('document', file);
+    if (note) formData.append('note', note);
+
+    const response = await fetch(`${API_BASE}/documents/${encodeURIComponent(id)}/reupload`, {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.message || `Re-upload failed with status ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  },
+  addComment: (id, message) =>
+    request(`/documents/${encodeURIComponent(id)}/comments`, {
+      method: 'POST',
+      body: { message },
+    }),
   deleteDocument: (id) =>
     request(`/documents/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };
@@ -132,4 +157,80 @@ export const categoriesApi = {
     request(`/categories/${encodeURIComponent(id)}`, { method: 'PATCH', body: payload }),
   remove: (id) =>
     request(`/categories/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+};
+
+export const reviewerApi = {
+  getQueue: ({ status = '', category = '', q = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (status) params.set('status', status);
+    if (category) params.set('category', category);
+    if (q) params.set('q', q);
+    const qs = params.toString();
+    return request(`/dashboard/reviewer/queue${qs ? `?${qs}` : ''}`);
+  },
+  getDocument: (id) =>
+    request(`/dashboard/reviewer/documents/${encodeURIComponent(id)}`),
+  runOcr: (id) =>
+    request(`/dashboard/reviewer/documents/${encodeURIComponent(id)}/analyze`, {
+      method: 'POST',
+    }),
+  submitAction: (id, { action, comment = '' }) =>
+    request(`/dashboard/reviewer/documents/${encodeURIComponent(id)}/action`, {
+      method: 'POST',
+      body: { action, comment },
+    }),
+};
+
+export const approverApi = {
+  getQueue: ({ status = '', category = '', q = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (status) params.set('status', status);
+    if (category) params.set('category', category);
+    if (q) params.set('q', q);
+    const qs = params.toString();
+    return request(`/dashboard/approver/queue${qs ? `?${qs}` : ''}`);
+  },
+  getDocument: (id) =>
+    request(`/dashboard/approver/documents/${encodeURIComponent(id)}`),
+  decide: (id, { action, comment = '' }) =>
+    request(`/dashboard/approver/documents/${encodeURIComponent(id)}/decide`, {
+      method: 'POST',
+      body: { action, comment },
+    }),
+};
+
+export const adminApi = {
+  listUsers: () => request('/dashboard/admin/users'),
+  updateUserRole: (id, role) =>
+    request(`/dashboard/admin/users/${encodeURIComponent(id)}/role`, {
+      method: 'PATCH',
+      body: { role },
+    }),
+  updateUserStatus: (id, isActive) =>
+    request(`/dashboard/admin/users/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: { isActive },
+    }),
+  getAuditLogs: ({ action = '', q = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (action) params.set('action', action);
+    if (q) params.set('q', q);
+    const qs = params.toString();
+    return request(`/dashboard/admin/audit-logs${qs ? `?${qs}` : ''}`);
+  },
+  getReports: () => request('/dashboard/admin/reports'),
+  getSettings: () => request('/dashboard/admin/settings'),
+  updateSettings: (payload) =>
+    request('/dashboard/admin/settings', { method: 'PATCH', body: payload }),
+};
+
+export const verifyApi = {
+  checkToken: (token) => request(`/verify/${encodeURIComponent(token)}`),
+};
+
+export const notificationsApi = {
+  list: () => request('/notifications'),
+  markRead: (id) =>
+    request(`/notifications/${encodeURIComponent(id)}/read`, { method: 'PATCH' }),
+  markAllRead: () => request('/notifications/read-all', { method: 'PATCH' }),
 };

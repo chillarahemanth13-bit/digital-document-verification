@@ -3,6 +3,11 @@
   grid-template-columns: 256px 1fr;
   min-height: 100vh;
   background: var(--bg-gradient);
+  transition: grid-template-columns 0.2s ease;
+}
+
+.dash-shell.collapsed {
+  grid-template-columns: 76px 1fr;
 }
 
 .dash-sidebar {
@@ -24,7 +29,57 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.4rem;
   padding-inline: 0.4rem;
+}
+
+.dash-collapse-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dash-collapse-btn:hover {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.dash-shell.collapsed .dash-sidebar {
+  padding-inline: 0.65rem;
+}
+
+.dash-shell.collapsed .dash-brand-row {
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-inline: 0;
+}
+
+.dash-shell.collapsed .dash-brand-text,
+.dash-shell.collapsed .dash-nav-group-label,
+.dash-shell.collapsed .dash-nav-label,
+.dash-shell.collapsed .dash-user-meta,
+.dash-shell.collapsed .dash-logout-text {
+  display: none;
+}
+
+.dash-shell.collapsed .dash-nav-item {
+  justify-content: center;
+  padding-inline: 0.5rem;
+}
+
+.dash-shell.collapsed .dash-user-card {
+  justify-content: center;
+  padding: 0.45rem;
 }
 
 .dash-brand {
@@ -196,6 +251,20 @@
   gap: 1rem;
 }
 
+.dash-overview-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+.dash-quick-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
 .dash-stat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -292,11 +361,20 @@
     display: inline-flex;
   }
 
+  .dash-collapse-btn {
+    display: none;
+  }
+
   .dash-stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dash-grid {
+  .dash-grid,
+  .dash-overview-split {
     grid-template-columns: 1fr;
+  }
+
+  .dash-quick-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

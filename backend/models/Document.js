@@ -8,6 +8,46 @@ const DOCUMENT_STATUSES = [
   'Rejected',
 ];
 
+const versionSchema = new mongoose.Schema(
+  {
+    versionNumber: { type: Number, required: true },
+    originalName: { type: String, required: true },
+    fileName: { type: String, required: true },
+    filePath: { type: String, required: true },
+    mimeType: { type: String, required: true },
+    fileSize: { type: Number, required: true },
+    fileHash: { type: String, required: true },
+    uploadedAt: { type: Date, default: Date.now },
+    note: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
+const commentSchema = new mongoose.Schema(
+  {
+    author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    authorName: { type: String, required: true },
+    authorRole: { type: String, required: true },
+    message: { type: String, required: true, trim: true, maxlength: 1000 },
+    action: { type: String, default: 'comment' },
+    createdAt: { type: Date, default: Date.now },
+  },
+  { _id: true }
+);
+
+const historySchema = new mongoose.Schema(
+  {
+    action: { type: String, required: true },
+    status: { type: String, required: true },
+    actor: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    actorName: { type: String, default: 'System' },
+    actorRole: { type: String, default: 'system' },
+    note: { type: String, default: '' },
+    timestamp: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
 const documentSchema = new mongoose.Schema(
   {
     documentId: {
@@ -69,6 +109,57 @@ const documentSchema = new mongoose.Schema(
       type: String,
       enum: DOCUMENT_STATUSES,
       default: 'Submitted',
+    },
+    currentVersion: {
+      type: Number,
+      default: 1,
+    },
+    versions: {
+      type: [versionSchema],
+      default: [],
+    },
+    comments: {
+      type: [commentSchema],
+      default: [],
+    },
+    history: {
+      type: [historySchema],
+      default: [],
+    },
+    ocrAnalysis: {
+      status: {
+        type: String,
+        enum: ['pending', 'completed', 'failed'],
+        default: 'pending',
+      },
+      rawText: { type: String, default: '' },
+      confidence: { type: Number, default: null },
+      extractedFields: {
+        holderName: { type: String, default: '' },
+        dates: { type: [String], default: [] },
+        certificateNumber: { type: String, default: '' },
+        issuer: { type: String, default: '' },
+        otherIdentifiers: { type: [String], default: [] },
+      },
+      analyzedAt: { type: Date },
+      error: { type: String, default: '' },
+    },
+    verification: {
+      verifiedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      verifiedByName: { type: String, default: '' },
+      verifiedAt: { type: Date },
+      notes: { type: String, default: '' },
+    },
+    digitalSignature: {
+      signedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      signedByName: { type: String, default: '' },
+      signedAt: { type: Date },
+      signatureHash: { type: String, default: '' },
+      algorithm: { type: String, default: 'HMAC-SHA256' },
+      qrToken: { type: String, default: '', index: true },
+      qrDataUrl: { type: String, default: '' },
+      verificationUrl: { type: String, default: '' },
+      notes: { type: String, default: '' },
     },
   },
   {

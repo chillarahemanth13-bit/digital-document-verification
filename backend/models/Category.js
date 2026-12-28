@@ -29,6 +29,13 @@ const DEFAULT_CATEGORIES = [
     isDefault: true,
     isActive: true,
   },
+  {
+    name: 'Other',
+    slug: 'other',
+    description: 'General or uncategorized supporting documents.',
+    isDefault: true,
+    isActive: true,
+  },
 ];
 
 const categorySchema = new mongoose.Schema(
@@ -70,9 +77,8 @@ const categorySchema = new mongoose.Schema(
 const Category = mongoose.model('Category', categorySchema);
 
 async function ensureDefaultCategories() {
-  const count = await Category.countDocuments();
-  if (count === 0) {
-    await Category.insertMany(DEFAULT_CATEGORIES);
+  for (const cat of DEFAULT_CATEGORIES) {
+    await Category.updateOne({ slug: cat.slug }, { $setOnInsert: cat }, { upsert: true });
   }
 }
 

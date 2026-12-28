@@ -91,8 +91,10 @@ export default function DocumentPreviewModal({ document: doc, onClose }) {
             </div>
 
             <div className="preview-meta-item">
-              <span className="preview-meta-label">Category</span>
-              <span className="preview-meta-val">{doc.category}</span>
+              <span className="preview-meta-label">Category &amp; Version</span>
+              <span className="preview-meta-val">
+                {doc.category} • <span className="mono">v{doc.currentVersion || 1}</span>
+              </span>
             </div>
 
             <div className="preview-meta-item">
@@ -120,6 +122,86 @@ export default function DocumentPreviewModal({ document: doc, onClose }) {
               <div className="preview-meta-item">
                 <span className="preview-meta-label">Notes</span>
                 <span className="preview-meta-val">{doc.description}</span>
+              </div>
+            )}
+
+            {doc.verification?.verifiedByName && (
+              <div className="preview-meta-item">
+                <span className="preview-meta-label">Verified By</span>
+                <span className="preview-meta-val">
+                  {doc.verification.verifiedByName}
+                  {doc.verification.verifiedAt
+                    ? ` (${new Date(doc.verification.verifiedAt).toLocaleDateString()})`
+                    : ''}
+                </span>
+              </div>
+            )}
+
+            {doc.comments?.length > 0 && (
+              <div className="preview-meta-item">
+                <span className="preview-meta-label">Reviewer Feedback</span>
+                <span className="preview-meta-val" style={{ fontSize: '0.82rem' }}>
+                  {doc.comments[doc.comments.length - 1].message}
+                </span>
+              </div>
+            )}
+
+            {doc.digitalSignature?.qrDataUrl && (
+              <div className="preview-meta-item">
+                <span className="preview-meta-label">QR Verification</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: '4px' }}>
+                  <img
+                    src={doc.digitalSignature.qrDataUrl}
+                    alt={`QR for ${doc.documentId}`}
+                    style={{
+                      width: 112,
+                      height: 112,
+                      background: '#fff',
+                      padding: 4,
+                      borderRadius: 8,
+                      border: '1px solid var(--border)',
+                    }}
+                  />
+                  {doc.digitalSignature.signedByName && (
+                    <span style={{ fontSize: '0.78rem' }}>
+                      Signed by <strong>{doc.digitalSignature.signedByName}</strong>
+                    </span>
+                  )}
+                  <a
+                    href={`/verify/${encodeURIComponent(doc.digitalSignature.qrToken || doc.documentId)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ fontSize: '0.78rem', fontWeight: 600 }}
+                  >
+                    Open Verification Page
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {doc.ocrAnalysis?.status === 'completed' && doc.ocrAnalysis?.extractedFields && (
+              <div className="preview-meta-item">
+                <span className="preview-meta-label">AI Extracted Data</span>
+                <div className="preview-meta-val" style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.8rem' }}>
+                  {doc.ocrAnalysis.extractedFields.holderName && (
+                    <span><strong>Name:</strong> {doc.ocrAnalysis.extractedFields.holderName}</span>
+                  )}
+                  {doc.ocrAnalysis.extractedFields.certificateNumber && (
+                    <span className="mono"><strong>ID / Cert #:</strong> {doc.ocrAnalysis.extractedFields.certificateNumber}</span>
+                  )}
+                  {doc.ocrAnalysis.extractedFields.dates?.length > 0 && (
+                    <span><strong>Dates:</strong> {doc.ocrAnalysis.extractedFields.dates.join(', ')}</span>
+                  )}
+                  {doc.ocrAnalysis.extractedFields.issuer && (
+                    <span><strong>Issuer:</strong> {doc.ocrAnalysis.extractedFields.issuer}</span>
+                  )}
+                  {!doc.ocrAnalysis.extractedFields.holderName &&
+                    !doc.ocrAnalysis.extractedFields.certificateNumber &&
+                    (!doc.ocrAnalysis.extractedFields.dates || doc.ocrAnalysis.extractedFields.dates.length === 0) &&
+                    !doc.ocrAnalysis.extractedFields.issuer && (
+                      <span style={{ color: 'var(--text-muted, #64748B)' }}>No structured fields detected</span>
+                    )}
+                </div>
               </div>
             )}
           </aside>

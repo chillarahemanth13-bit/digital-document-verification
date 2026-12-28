@@ -10,6 +10,7 @@ import AdminDashboard from './features/admin/AdminDashboard';
 import ApproverDashboard from './features/approver/ApproverDashboard';
 import ReviewerDashboard from './features/reviewer/ReviewerDashboard';
 import UserDashboard from './features/user/UserDashboard';
+import VerifyDocumentPage from './features/verify/VerifyDocumentPage';
 
 function WithNavbar({ children }) {
   return (
@@ -50,6 +51,22 @@ export default function App() {
         }
       />
       <Route path="/reset-password/*" element={<Navigate to="/forgot-password" replace />} />
+      <Route
+        path="/verify"
+        element={
+          <WithNavbar>
+            <VerifyDocumentPage />
+          </WithNavbar>
+        }
+      />
+      <Route
+        path="/verify/:token"
+        element={
+          <WithNavbar>
+            <VerifyDocumentPage />
+          </WithNavbar>
+        }
+      />
 
       {/* Smart role redirect */}
       <Route path="/dashboard" element={<RoleDashboardRedirect />} />

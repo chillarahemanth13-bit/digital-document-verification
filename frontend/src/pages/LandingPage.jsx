@@ -15,6 +15,7 @@ import {
 } from 'react-icons/lu';
 import heroCertificateImg from '../assets/hero-certificate.png';
 import pipelineReviewerImg from '../assets/pipeline-reviewer.png';
+import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import './LandingPage.css';
 
@@ -81,6 +82,7 @@ const ROLE_WORKSPACES = [
 ];
 
 export default function LandingPage() {
+  const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [scrollY, setScrollY] = useState(0);
   const [docIdInput, setDocIdInput] = useState('');
@@ -149,12 +151,20 @@ export default function LandingPage() {
             >
               {theme === 'light' ? <LuMoon size={16} /> : <LuSun size={16} />}
             </button>
-            <Link to="/login" className="btn btn-ghost">
-              Sign in
-            </Link>
-            <Link to="/register" className="btn btn-primary">
-              Get started
-            </Link>
+            {user ? (
+              <Link to="/dashboard" className="btn btn-primary">
+                Go to Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" className="btn btn-ghost">
+                  Sign in
+                </Link>
+                <Link to="/register" className="btn btn-primary">
+                  Get started
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>

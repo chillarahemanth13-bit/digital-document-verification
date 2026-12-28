@@ -6,6 +6,9 @@ const {
   uploadDocument,
   getMyDocuments,
   getDocumentById,
+  reuploadDocument,
+  getDocumentHistory,
+  addDocumentComment,
   deleteDocument,
 } = require('./documentController');
 const { protect, authorizeRoles } = require('../../middleware/authMiddleware');
@@ -42,7 +45,10 @@ router.use(protect);
 
 router.post('/upload', authorizeRoles('user', 'admin'), upload.single('document'), uploadDocument);
 router.get('/my', getMyDocuments);
+router.get('/history', getDocumentHistory);
 router.get('/:id', getDocumentById);
+router.post('/:id/reupload', authorizeRoles('user', 'admin'), upload.single('document'), reuploadDocument);
+router.post('/:id/comments', addDocumentComment);
 router.delete('/:id', authorizeRoles('user', 'admin'), deleteDocument);
 
 module.exports = router;

@@ -14,6 +14,7 @@ import {
   LuUser,
   LuX,
 } from 'react-icons/lu';
+import SuccessToast from '../../components/SuccessToast';
 import { useAuth } from '../../context/AuthContext';
 import { profileApi } from '../../services/api';
 import './ProfilePanel.css';
@@ -254,11 +255,26 @@ export default function ProfilePanel() {
         </div>
       </section>
 
-      {avatarMsg && (
-        <div className={`alert ${avatarMsg.type === 'error' ? 'alert-error' : 'alert-success'}`}>
-          {avatarMsg.text}
-        </div>
+      {avatarMsg?.type === 'error' && (
+        <div className="alert alert-error">{avatarMsg.text}</div>
       )}
+
+      <SuccessToast
+        message={
+          avatarMsg?.type === 'success'
+            ? avatarMsg.text
+            : profileMsg?.type === 'success'
+              ? profileMsg.text
+              : passwordMsg?.type === 'success'
+                ? passwordMsg.text
+                : ''
+        }
+        onClose={() => {
+          if (avatarMsg?.type === 'success') setAvatarMsg(null);
+          if (profileMsg?.type === 'success') setProfileMsg(null);
+          if (passwordMsg?.type === 'success') setPasswordMsg(null);
+        }}
+      />
 
       {/* Two-Column Content */}
       <div className="profile-columns">
@@ -273,11 +289,8 @@ export default function ProfilePanel() {
             </div>
           </div>
 
-          {profileMsg && (
-            <div
-              className={`alert ${profileMsg.type === 'error' ? 'alert-error' : 'alert-success'}`}
-              style={{ marginBottom: '1rem' }}
-            >
+          {profileMsg?.type === 'error' && (
+            <div className="alert alert-error" style={{ marginBottom: '1rem' }}>
               {profileMsg.text}
             </div>
           )}
@@ -426,11 +439,8 @@ export default function ProfilePanel() {
               </button>
             </div>
 
-            {passwordMsg && (
-              <div
-                className={`alert ${passwordMsg.type === 'error' ? 'alert-error' : 'alert-success'}`}
-                style={{ marginBottom: '1rem' }}
-              >
+            {passwordMsg?.type === 'error' && (
+              <div className="alert alert-error" style={{ marginBottom: '1rem' }}>
                 {passwordMsg.text}
               </div>
             )}

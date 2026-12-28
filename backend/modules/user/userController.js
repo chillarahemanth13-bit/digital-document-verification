@@ -2,10 +2,14 @@ const { Document } = require('../../models/Document');
 
 async function getUserDashboard(req, res, next) {
   try {
-    const [statusAgg, recentDocuments] = await Promise.all([
+    const [statusAgg, categoryAgg, recentDocuments] = await Promise.all([
       Document.aggregate([
         { $match: { owner: req.user._id } },
         { $group: { _id: '$status', count: { $sum: 1 } } },
+      ]),
+      Document.aggregate([
+        { $match: { owner: req.user._id } },
+        { $group: { _id: '$category', count: { $sum: 1 } } },
       ]),
       Document.find({ owner: req.user._id }).sort({ createdAt: -1 }).limit(5),
     ]);
@@ -25,6 +29,11 @@ async function getUserDashboard(req, res, next) {
       total += item.count;
     }
 
+    const categoryCounts = categoryAgg.map((item) => ({
+      category: item._id,
+      count: item.count,
+    }));
+
     return res.status(200).json({
       workspace: 'user',
       title: 'Applicant Dashboard',
@@ -42,6 +51,7 @@ async function getUserDashboard(req, res, next) {
         approved: counts.Approved,
         rejected: counts.Rejected,
       },
+      categoryCounts,
       recentDocuments,
     });
   } catch (err) {
