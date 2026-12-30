@@ -5,6 +5,7 @@ const { Document } = require('../../models/Document');
 const { analyzeDocumentFile } = require('../../services/ocrService');
 const { recordAuditLog } = require('../../services/auditService');
 const { createNotification, notifyRole } = require('../../services/notificationService');
+const { getUploadsRoot } = require('../../config/paths');
 
 function triggerBackgroundOcr(docId, filePath, mimeType) {
   analyzeDocumentFile(filePath, mimeType)
@@ -220,7 +221,7 @@ async function deleteDocument(req, res, next) {
       return next(new Error('Only documents in Submitted status can be deleted.'));
     }
 
-    const diskPath = path.resolve(__dirname, '..', '..', doc.filePath.replace(/^\//, ''));
+    const diskPath = path.join(getUploadsRoot(), doc.filePath.replace(/^\/uploads\//, ''));
     fs.unlink(diskPath, () => {});
     await doc.deleteOne();
 

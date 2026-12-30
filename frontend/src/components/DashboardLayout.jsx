@@ -48,9 +48,7 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
   async function handleMarkRead(id) {
     try {
       await notificationsApi.markRead(id);
-      setNotifications((prev) =>
-        prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
-      );
+      setNotifications((prev) => prev.filter((n) => n._id !== id));
       setUnreadCount((c) => Math.max(0, c - 1));
     } catch {
       // ignore
@@ -60,7 +58,7 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
   async function handleMarkAllRead() {
     try {
       await notificationsApi.markAllRead();
-      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      setNotifications([]);
       setUnreadCount(0);
     } catch {
       // ignore
@@ -82,6 +80,13 @@ export default function DashboardLayout({ roleLabel, navItems, activeKey, onSele
 
   return (
     <div className={`dash-shell ${collapsed ? 'collapsed' : ''}`}>
+      {menuOpen && (
+        <div
+          className="dash-mobile-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       <aside className={`dash-sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="dash-sidebar-top">
           <div className="dash-brand-row">

@@ -12,8 +12,9 @@ const {
   deleteDocument,
 } = require('./documentController');
 const { protect, authorizeRoles } = require('../../middleware/authMiddleware');
+const { getUploadsRoot } = require('../../config/paths');
 
-const documentsDir = path.resolve(__dirname, '..', '..', 'uploads', 'documents');
+const documentsDir = path.join(getUploadsRoot(), 'documents');
 fs.mkdirSync(documentsDir, { recursive: true });
 
 const ALLOWED_MIMES = new Set(['application/pdf', 'image/jpeg', 'image/png']);

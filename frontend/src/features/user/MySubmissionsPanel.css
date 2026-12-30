@@ -112,7 +112,41 @@
 }
 
 @media (max-width: 720px) {
+  .subs-card {
+    padding: 1rem;
+  }
+
   .subs-controls {
     grid-template-columns: 1fr;
+  }
+
+  .subs-table thead {
+    display: none;
+  }
+
+  .subs-table,
+  .subs-table tbody,
+  .subs-table tr,
+  .subs-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .subs-table tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+  }
+
+  .subs-table td {
+    border-bottom: none;
+    padding: 0.25rem 0;
+  }
+
+  .subs-actions {
+    margin-top: 0.45rem;
+    flex-wrap: wrap;
   }
 }

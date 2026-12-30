@@ -260,6 +260,12 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.doc-list-top > div {
+  min-width: 0;
+  flex: 1 1 180px;
 }
 
 .doc-list-left {
@@ -353,6 +359,24 @@
 @media (max-width: 960px) {
   .doc-upload-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-card {
+    padding: 1.05rem;
+  }
+
+  .doc-card-head {
+    flex-wrap: wrap;
+  }
+
+  .doc-dropzone {
+    padding: 1.5rem 1rem;
+  }
+
+  .doc-selected-card {
+    flex-wrap: wrap;
   }
 }
 

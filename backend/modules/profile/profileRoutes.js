@@ -9,8 +9,9 @@ const {
   changePassword,
 } = require('./profileController');
 const { protect } = require('../../middleware/authMiddleware');
+const { getUploadsRoot } = require('../../config/paths');
 
-const avatarsDir = path.resolve(__dirname, '..', '..', 'uploads', 'avatars');
+const avatarsDir = path.join(getUploadsRoot(), 'avatars');
 fs.mkdirSync(avatarsDir, { recursive: true });
 
 const storage = multer.diskStorage({

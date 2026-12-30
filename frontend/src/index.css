@@ -81,6 +81,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  overflow-x: clip;
   font-family: var(--font-sans);
   background-color: var(--bg);
   background: var(--bg-gradient);
@@ -277,6 +278,14 @@ textarea {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .toast-floating {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
   }
 }
 

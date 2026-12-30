@@ -5,6 +5,7 @@ const { User } = require('../../models/User');
 const { analyzeDocumentFile } = require('../../services/ocrService');
 const { recordAuditLog } = require('../../services/auditService');
 const { createNotification, notifyRole } = require('../../services/notificationService');
+const { getUploadsRoot } = require('../../config/paths');
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -149,7 +150,7 @@ async function runOcrAnalysis(req, res, next) {
       return next(new Error('Document not found.'));
     }
 
-    const diskPath = path.resolve(__dirname, '..', '..', doc.filePath.replace(/^\//, ''));
+    const diskPath = path.join(getUploadsRoot(), doc.filePath.replace(/^\/uploads\//, ''));
     if (!fs.existsSync(diskPath)) {
       res.status(404);
       return next(new Error('Document file is missing from server storage.'));

@@ -9,7 +9,7 @@ router.use(protect);
 router.get('/', async (req, res, next) => {
   try {
     const [notifications, unreadCount] = await Promise.all([
-      Notification.find({ recipient: req.user._id }).sort({ createdAt: -1 }).limit(30),
+      Notification.find({ recipient: req.user._id, isRead: false }).sort({ createdAt: -1 }).limit(30),
       Notification.countDocuments({ recipient: req.user._id, isRead: false }),
     ]);
     return res.status(200).json({ notifications, unreadCount });

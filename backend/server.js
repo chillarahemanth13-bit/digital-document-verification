@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 const mongoose = require('mongoose');
 
 const connectDB = require('./config/db');
+const { getUploadsRoot } = require('./config/paths');
 const authRoutes = require('./modules/auth/authRoutes');
 const profileRoutes = require('./modules/profile/profileRoutes');
 const documentRoutes = require('./modules/documents/documentRoutes');
@@ -36,7 +37,16 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-app.use('/uploads', express.static(path.resolve(__dirname, 'uploads')));
+app.use('/uploads', express.static(getUploadsRoot()));
+
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 app.get('/api/health', (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
@@ -75,4 +85,8 @@ async function startServer() {
   }
 }
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
