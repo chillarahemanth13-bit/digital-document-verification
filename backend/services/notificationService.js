@@ -1,4 +1,5 @@
 const Notification = require('../models/Notification');
+const { User } = require('../models/User');
 
 async function createNotification({
   recipient,
@@ -22,4 +23,22 @@ async function createNotification({
   }
 }
 
-module.exports = { createNotification };
+async function notifyRole(role, { title, message, type = 'info', documentId = '' }) {
+  try {
+    const users = await User.find({ role, isActive: true }).select('_id');
+    if (!users.length) return;
+    await Notification.insertMany(
+      users.map((u) => ({
+        recipient: u._id,
+        title,
+        message,
+        type,
+        documentId,
+      }))
+    );
+  } catch (err) {
+    console.error('Role notification error:', err.message);
+  }
+}
+
+module.exports = { createNotification, notifyRole };

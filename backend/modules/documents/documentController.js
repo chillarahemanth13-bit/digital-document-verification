@@ -4,7 +4,7 @@ const path = require('path');
 const { Document } = require('../../models/Document');
 const { analyzeDocumentFile } = require('../../services/ocrService');
 const { recordAuditLog } = require('../../services/auditService');
-const { createNotification } = require('../../services/notificationService');
+const { createNotification, notifyRole } = require('../../services/notificationService');
 
 function triggerBackgroundOcr(docId, filePath, mimeType) {
   analyzeDocumentFile(filePath, mimeType)
@@ -120,6 +120,12 @@ async function uploadDocument(req, res, next) {
       recipient: req.user._id,
       title: `Document Submitted: ${doc.documentId}`,
       message: `"${doc.title}" was uploaded and queued for verification.`,
+      type: 'info',
+      documentId: doc.documentId,
+    });
+    await notifyRole('reviewer', {
+      title: `New Submission: ${doc.documentId}`,
+      message: `${req.user.name} submitted "${doc.title}" (${doc.category}) for review.`,
       type: 'info',
       documentId: doc.documentId,
     });

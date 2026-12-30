@@ -4,7 +4,7 @@ const { Document } = require('../../models/Document');
 const { User } = require('../../models/User');
 const { analyzeDocumentFile } = require('../../services/ocrService');
 const { recordAuditLog } = require('../../services/auditService');
-const { createNotification } = require('../../services/notificationService');
+const { createNotification, notifyRole } = require('../../services/notificationService');
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -293,6 +293,15 @@ async function performReviewAction(req, res, next) {
         type: cfg.type,
         documentId: doc.documentId,
       });
+
+      if (action === 'verify') {
+        await notifyRole('approver', {
+          title: `Pending Approval: ${doc.documentId}`,
+          message: `"${doc.title}" was verified by ${req.user.name} and is ready for final sign-off.`,
+          type: 'info',
+          documentId: doc.documentId,
+        });
+      }
     }
 
     return res.status(200).json({ document: doc });
