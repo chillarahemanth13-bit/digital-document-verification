@@ -1,7 +1,7 @@
-const { cert, getApps, initializeApp } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
+async function getFirebaseAuth() {
+  const { cert, getApps, initializeApp } = await import('firebase-admin/app');
+  const { getAuth } = await import('firebase-admin/auth');
 
-function getFirebaseAuth() {
   const existingApps = getApps();
   if (existingApps.length > 0) {
     return getAuth(existingApps[0]);
@@ -28,7 +28,7 @@ function getFirebaseAuth() {
 }
 
 async function verifyFirebaseIdToken(idToken) {
-  const auth = getFirebaseAuth();
+  const auth = await getFirebaseAuth();
   if (!auth) {
     const err = new Error('Firebase Admin is not configured on the server (set FIREBASE_PROJECT_ID).');
     err.statusCode = 503;
