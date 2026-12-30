@@ -3,6 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const { Document } = require('../../models/Document');
 const { analyzeDocumentFile } = require('../../services/ocrService');
+const { recordAuditLog } = require('../../services/auditService');
+const { createNotification } = require('../../services/notificationService');
 
 function triggerBackgroundOcr(docId, filePath, mimeType) {
   analyzeDocumentFile(filePath, mimeType)
@@ -104,6 +106,23 @@ async function uploadDocument(req, res, next) {
     });
 
     triggerBackgroundOcr(doc._id, diskPath, doc.mimeType);
+    await recordAuditLog({
+      actor: req.user._id,
+      actorName: req.user.name,
+      actorRole: req.user.role,
+      action: 'DOCUMENT_UPLOADED',
+      targetType: 'document',
+      targetId: doc._id,
+      documentId: doc.documentId,
+      details: `Uploaded "${doc.title}" (${doc.category})`,
+    });
+    await createNotification({
+      recipient: req.user._id,
+      title: `Document Submitted: ${doc.documentId}`,
+      message: `"${doc.title}" was uploaded and queued for verification.`,
+      type: 'info',
+      documentId: doc.documentId,
+    });
     return res.status(201).json({ document: doc });
   } catch (err) {
     if (req.file?.path) {
@@ -164,6 +183,17 @@ async function getDocumentById(req, res, next) {
       res.status(403);
       return next(new Error('You do not have permission to view this document.'));
     }
+
+    await recordAuditLog({
+      actor: req.user._id,
+      actorName: req.user.name,
+      actorRole: req.user.role,
+      action: 'DOCUMENT_VIEWED',
+      targetType: 'document',
+      targetId: doc._id,
+      documentId: doc.documentId,
+      details: `Viewed "${doc.title}"`,
+    });
 
     return res.status(200).json({ document: doc });
   } catch (err) {
@@ -269,6 +299,23 @@ async function reuploadDocument(req, res, next) {
 
     await doc.save();
     triggerBackgroundOcr(doc._id, diskPath, doc.mimeType);
+    await recordAuditLog({
+      actor: req.user._id,
+      actorName: req.user.name,
+      actorRole: req.user.role,
+      action: 'DOCUMENT_REUPLOADED',
+      targetType: 'document',
+      targetId: doc._id,
+      documentId: doc.documentId,
+      details: `Re-uploaded "${doc.title}" (v${doc.currentVersion})`,
+    });
+    await createNotification({
+      recipient: req.user._id,
+      title: `Revised Document Uploaded: ${doc.documentId}`,
+      message: `"${doc.title}" (v${doc.currentVersion}) has been re-submitted for verification.`,
+      type: 'info',
+      documentId: doc.documentId,
+    });
     return res.status(200).json({ document: doc });
   } catch (err) {
     if (req.file?.path) {

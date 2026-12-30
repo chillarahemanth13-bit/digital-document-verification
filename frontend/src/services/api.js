@@ -160,11 +160,12 @@ export const categoriesApi = {
 };
 
 export const reviewerApi = {
-  getQueue: ({ status = '', category = '', q = '' } = {}) => {
+  getQueue: ({ status = '', category = '', q = '', date = '' } = {}) => {
     const params = new URLSearchParams();
     if (status) params.set('status', status);
     if (category) params.set('category', category);
     if (q) params.set('q', q);
+    if (date) params.set('date', date);
     const qs = params.toString();
     return request(`/dashboard/reviewer/queue${qs ? `?${qs}` : ''}`);
   },
@@ -182,11 +183,12 @@ export const reviewerApi = {
 };
 
 export const approverApi = {
-  getQueue: ({ status = '', category = '', q = '' } = {}) => {
+  getQueue: ({ status = '', category = '', q = '', date = '' } = {}) => {
     const params = new URLSearchParams();
     if (status) params.set('status', status);
     if (category) params.set('category', category);
     if (q) params.set('q', q);
+    if (date) params.set('date', date);
     const qs = params.toString();
     return request(`/dashboard/approver/queue${qs ? `?${qs}` : ''}`);
   },

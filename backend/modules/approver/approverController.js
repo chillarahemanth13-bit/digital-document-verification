@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 const { Document } = require('../../models/Document');
+const { User } = require('../../models/User');
 const SystemSettings = require('../../models/SystemSettings');
 const { recordAuditLog } = require('../../services/auditService');
 const { createNotification } = require('../../services/notificationService');
@@ -60,13 +61,27 @@ async function getApproverDashboard(req, res, next) {
 
 async function getApproverQueue(req, res, next) {
   try {
-    const { status, category, q } = req.query;
+    const { status, category, q, date } = req.query;
     const filter = {};
     if (status) filter.status = status;
     if (category) filter.category = category;
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      const start = new Date(`${date}T00:00:00.000Z`);
+      const end = new Date(`${date}T23:59:59.999Z`);
+      filter.createdAt = { $gte: start, $lte: end };
+    }
     if (q && q.trim()) {
       const regex = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-      filter.$or = [{ documentId: regex }, { title: regex }, { originalName: regex }];
+      const matchingUsers = await User.find({
+        $or: [{ name: regex }, { email: regex }],
+      }).select('_id');
+      const ownerIds = matchingUsers.map((u) => u._id);
+      filter.$or = [
+        { documentId: regex },
+        { title: regex },
+        { originalName: regex },
+        ...(ownerIds.length ? [{ owner: { $in: ownerIds } }] : []),
+      ];
     }
 
     const documents = await Document.find(filter)

@@ -1,0 +1,2 @@
+This is a plain text file renamed to .pdf to demonstrate magic-byte corruption detection.
+It does not start with %PDF, so the server will reject and delete it on upload.

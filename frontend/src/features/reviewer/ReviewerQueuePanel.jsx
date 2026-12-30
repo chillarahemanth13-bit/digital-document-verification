@@ -59,6 +59,7 @@ export default function ReviewerQueuePanel({ mode = 'queue', onActionSuccess }) 
   );
   const [categoryFilter, setCategoryFilter] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [dateFilter, setDateFilter] = useState('');
 
   const [inspection, setInspection] = useState(null);
   const [inspectLoading, setInspectLoading] = useState(false);
@@ -89,6 +90,7 @@ export default function ReviewerQueuePanel({ mode = 'queue', onActionSuccess }) 
         status: statusFilter,
         category: categoryFilter,
         q: searchQuery.trim(),
+        date: dateFilter,
       });
       let docs = res.documents || [];
       if (mode === 'comments') {
@@ -100,7 +102,7 @@ export default function ReviewerQueuePanel({ mode = 'queue', onActionSuccess }) 
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, categoryFilter, searchQuery, mode]);
+  }, [statusFilter, categoryFilter, searchQuery, dateFilter, mode]);
 
   useEffect(() => {
     loadQueue();
@@ -214,7 +216,7 @@ export default function ReviewerQueuePanel({ mode = 'queue', onActionSuccess }) 
           <input
             type="text"
             className="rq-search-input"
-            placeholder="Search by document ID, title, or filename..."
+            placeholder="Search by user, document ID, title, or filename..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search documents"
@@ -248,6 +250,15 @@ export default function ReviewerQueuePanel({ mode = 'queue', onActionSuccess }) 
             </option>
           ))}
         </select>
+
+        <input
+          type="date"
+          className="rq-select"
+          style={{ minWidth: 145 }}
+          value={dateFilter}
+          onChange={(e) => setDateFilter(e.target.value)}
+          aria-label="Filter by submission date"
+        />
 
         <button
           type="button"

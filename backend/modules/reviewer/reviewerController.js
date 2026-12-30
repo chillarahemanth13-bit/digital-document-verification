@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { Document } = require('../../models/Document');
+const { User } = require('../../models/User');
 const { analyzeDocumentFile } = require('../../services/ocrService');
 const { recordAuditLog } = require('../../services/auditService');
 const { createNotification } = require('../../services/notificationService');
@@ -67,9 +68,23 @@ async function getReviewerQueue(req, res, next) {
     if (req.query.category && req.query.category !== 'All') {
       filter.category = req.query.category;
     }
+    if (req.query.date && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date)) {
+      const start = new Date(`${req.query.date}T00:00:00.000Z`);
+      const end = new Date(`${req.query.date}T23:59:59.999Z`);
+      filter.createdAt = { $gte: start, $lte: end };
+    }
     if (req.query.q && req.query.q.trim()) {
       const regex = new RegExp(escapeRegex(req.query.q.trim()), 'i');
-      filter.$or = [{ title: regex }, { documentId: regex }, { originalName: regex }];
+      const matchingUsers = await User.find({
+        $or: [{ name: regex }, { email: regex }],
+      }).select('_id');
+      const ownerIds = matchingUsers.map((u) => u._id);
+      filter.$or = [
+        { title: regex },
+        { documentId: regex },
+        { originalName: regex },
+        ...(ownerIds.length ? [{ owner: { $in: ownerIds } }] : []),
+      ];
     }
 
     const documents = await Document.find(filter)
@@ -93,12 +108,29 @@ async function getDocumentForInspection(req, res, next) {
       return next(new Error('Document not found.'));
     }
 
+    const dupOr = [{ fileHash: doc.fileHash }];
+    const certNum = doc.ocrAnalysis?.extractedFields?.certificateNumber;
+    if (certNum && certNum.trim()) {
+      dupOr.push({ 'ocrAnalysis.extractedFields.certificateNumber': certNum.trim() });
+    }
+
     const duplicateMatches = await Document.find({
       _id: { $ne: doc._id },
-      fileHash: doc.fileHash,
+      $or: dupOr,
     })
       .select('documentId title status owner createdAt')
       .populate('owner', 'name email');
+
+    await recordAuditLog({
+      actor: req.user._id,
+      actorName: req.user.name,
+      actorRole: req.user.role,
+      action: 'DOCUMENT_VIEWED',
+      targetType: 'document',
+      targetId: doc._id,
+      documentId: doc.documentId,
+      details: `Reviewer inspected "${doc.title}"`,
+    });
 
     return res.status(200).json({ document: doc, duplicateMatches });
   } catch (err) {
